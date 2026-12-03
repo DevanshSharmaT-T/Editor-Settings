@@ -8,10 +8,15 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="dstufft"
 
 # 1. Added zsh-syntax-highlighting to the plugins list
-plugins=(git asdf zsh-syntax-highlighting)
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+plugins=(git asdf zsh-autosuggestions zsh-syntax-highlighting)
 
 # Load Oh My Zsh framework
 source $ZSH/oh-my-zsh.sh
+
+# Ctrl+Backspace / Ctrl+Delete delete whole words (pairs with Ctrl+Arrow word jumps)
+bindkey '^H' backward-kill-word
+bindkey '^[[3;5~' kill-word
 
 # --- User Customizations ---
 
