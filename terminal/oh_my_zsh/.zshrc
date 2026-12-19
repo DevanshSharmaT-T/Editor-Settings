@@ -9,11 +9,19 @@ ZSH_THEME="dstufft"
 
 # 1. Added zsh-syntax-highlighting to the plugins list
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# zoxide takes over cd: "cd editor" jumps to the best match, plain "cd path" still works
+ZOXIDE_CMD_OVERRIDE=cd
 # fzf-tab must load before zsh-autosuggestions; zsh-syntax-highlighting stays last
 plugins=(git asdf fzf zoxide fzf-tab zsh-autosuggestions zsh-syntax-highlighting)
 
 # Load Oh My Zsh framework
 source $ZSH/oh-my-zsh.sh
+
+# Keep z and zi alongside cd and cdi; Alt+Z opens the zi fuzzy picker from the prompt
+alias z='cd' zi='cdi'
+_zoxide_zi_widget() { __zoxide_zi </dev/tty; zle reset-prompt; }
+zle -N _zoxide_zi_widget
+bindkey '^[z' _zoxide_zi_widget
 
 # Git Town completion, so "git town <TAB>" and "git-town <TAB>" complete subcommands
 command -v git-town &>/dev/null && source <(git-town completions zsh)
