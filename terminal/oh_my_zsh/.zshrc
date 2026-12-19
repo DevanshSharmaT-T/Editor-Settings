@@ -15,6 +15,9 @@ plugins=(git asdf fzf zoxide fzf-tab zsh-autosuggestions zsh-syntax-highlighting
 # Load Oh My Zsh framework
 source $ZSH/oh-my-zsh.sh
 
+# Git Town completion, so "git town <TAB>" and "git-town <TAB>" complete subcommands
+command -v git-town &>/dev/null && source <(git-town completions zsh)
+
 # Ctrl+Backspace / Ctrl+Delete delete whole words (pairs with Ctrl+Arrow word jumps)
 bindkey '^H' backward-kill-word
 bindkey '^[[3;5~' kill-word

@@ -11,10 +11,16 @@ gui:
       - "#1b1b1b"
     optionsTextColor:
       - "#89dceb"
+    authorColors:
+      'DevanshSharmaT-T': red
+      'DevanshSharmaT_T': '#1611FF'
 git:
   diffRenderers:
     - colorArg: always
       command: delta --dark --paging=never --hyperlinks --syntax-theme=base16-256 --file-decoration-style=none --hunk-header-decoration-style=none
+    # Press | in a diff to cycle to difftastic, a structural diff that understands the language syntax
+    - type: extDiff
+      command: difft --color=always --background={{colorScheme}} --context={{diffContext}}
   autoFetch: true
   autoRefresh: true
 os:
@@ -30,12 +36,14 @@ keybinding:
     quit: "q"
     return: "<esc>"
 customCommands:
-  # Open GitHub PR in browser
+  # Open GitHub PR in browser: the compare page opens a new PR against the default branch,
+  # or links to the open one. Needs no gh; the branch must be pushed to origin.
   - key: "G"
-    command: "gh pr view {{.SelectedLocalBranch.Name}} -w"
+    command: >-
+      url=$(git remote get-url origin | sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@([^/]+)/#https://\1/#; s#\.git$##');
+      xdg-open "$url/compare/{{.SelectedLocalBranch.Name}}?expand=1" >/dev/null 2>&1
     context: "localBranches"
     description: "Open GitHub PR in browser"
-    output: terminal
   # Commit without pre-commit hooks (Prompts for message inside Lazygit so it doesn't crash)
   - key: "x"
     command: 'git commit --no-verify -m "{{.Form.CommitMessage}}"'
@@ -76,3 +84,47 @@ customCommands:
     context: "commitFiles"
     description: "Force edit in Zed"
     output: terminal
+  # Git Town menu: press X anywhere, then the letter for the command
+  - key: "X"
+    description: "Git Town"
+    commandMenu:
+      - key: "s"
+        command: "git town sync"
+        description: "Sync current branch"
+        output: terminal
+      - key: "S"
+        command: "git town sync --all"
+        description: "Sync all branches"
+        output: terminal
+      - key: "h"
+        command: "git town hack {{.Form.Branch | quote}}"
+        description: "Hack: new branch off main"
+        output: terminal
+        prompts:
+          - type: "input"
+            title: "New branch name (off main):"
+            key: "Branch"
+      - key: "a"
+        command: "git town append {{.Form.Branch | quote}}"
+        description: "Append: new child of current branch"
+        output: terminal
+        prompts:
+          - type: "input"
+            title: "New child branch name:"
+            key: "Branch"
+      - key: "p"
+        command: "git town propose"
+        description: "Propose: open a PR for the current branch"
+        output: terminal
+      - key: "b"
+        command: "git town branch"
+        description: "Show branch hierarchy"
+        output: popup
+      - key: "c"
+        command: "git town continue"
+        description: "Continue after resolving conflicts"
+        output: terminal
+      - key: "u"
+        command: "git town undo"
+        description: "Undo last Git Town command"
+        output: terminal
