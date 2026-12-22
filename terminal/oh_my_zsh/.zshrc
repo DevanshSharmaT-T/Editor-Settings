@@ -9,7 +9,8 @@ ZSH_THEME="dstufft"
 
 # 1. Added zsh-syntax-highlighting to the plugins list
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-plugins=(git asdf zsh-autosuggestions zsh-syntax-highlighting)
+# fzf-tab must load before zsh-autosuggestions; zsh-syntax-highlighting stays last
+plugins=(git asdf fzf zoxide fzf-tab zsh-autosuggestions zsh-syntax-highlighting)
 
 # Load Oh My Zsh framework
 source $ZSH/oh-my-zsh.sh
@@ -65,9 +66,6 @@ function get_git_status_clean() {
 function precmd() {
   PROMPT='%F{green}%c%f$(get_git_status_clean) => '
 }
-
-# 2. Source the highlighting script AT THE VERY BOTTOM
-source ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 [[ -s "/home/dioe/.gvm/scripts/gvm" ]] && source "/home/dioe/.gvm/scripts/gvm"
 
