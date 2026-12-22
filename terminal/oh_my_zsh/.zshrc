@@ -20,10 +20,11 @@ bindkey '^[[3;5~' kill-word
 
 # --- User Customizations ---
 
-export PATH="$PATH:$(go env GOPATH)/bin"
 export PATH="$HOME/.local/bin:$PATH"
+#export PATH="$PATH:$(go env GOPATH)/bin"
+export PATH="$(go env GOPATH)/bin:$PATH"
 export PAGER="vimpager"
-export MANPAGER="vimpager"
+# export MANPAGER="vimpager"
 export TERM=xterm-256color
 export EDITOR="zed --wait"
 export VISUAL="zed --wait"
@@ -35,7 +36,10 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # ASDF Setup (Removed the invalid completion line that caused errors)
-. "$HOME/.asdf/asdf.sh"
+# . "$HOME/.asdf/asdf.sh"
+# ASDF (0.16+)
+export ASDF_DATA_DIR="$HOME/.asdf"
+export PATH="$ASDF_DATA_DIR/shims:$PATH"
 
 # Hyprland Autostart
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty3 ]]; then
@@ -85,25 +89,50 @@ alias vim='nvi'
 alias nvim='nvi'
 alias claude1='HOME="$HOME/.claude-account-1" claude'
 alias claude2='HOME="$HOME/.claude-account-2" claude'
-zed1() {
-  HOME="$HOME/.claude-account-1" zed "$@"
+# Each Zed account runs with its own HOME, so links fell back to Firefox, or opened
+# Zen in a fresh profile. ~/.config/zed-accounts/mimeapps.list points links at
+# zen-main-profile.desktop, which starts Zen with the real HOME (normal profile).
+_zed_account() {
+  local real_home="$HOME" account="$1"; shift
+  XDG_CONFIG_DIRS="$real_home/.config/zed-accounts:${XDG_CONFIG_DIRS:-/etc/xdg}" \
+    XDG_DATA_DIRS="$real_home/.local/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" \
+    HOME="$real_home/.claude-account-$account" zed "$@"
+}
+zed1() { _zed_account 1 "$@"; }
+zed2() { _zed_account 2 "$@"; }
+
+# Lazygit has no official WakaTime plugin, so this sends a heartbeat on launch,
+# then checks the repo once a minute while it's open and sends one only when
+# something actually changed: a commit, checkout, staging, branch, stash, push
+# or pull. An idle lazygit window logs nothing. Tagged to the repo it's in.
+_lazygit_state() {
+  git -C "$1" rev-parse HEAD 2>/dev/null
+  git -C "$1" ls-files --stage 2>/dev/null
+  git -C "$1" for-each-ref --format='%(objectname) %(refname)' 2>/dev/null
 }
 
-zed2() {
-  HOME="$HOME/.claude-account-2" zed "$@"
-}
-
-# Lazygit has no official WakaTime plugin, so this sends a heartbeat on launch
-# and every 2min while it's open, tagged to whatever repo it's launched in.
 lazygit() {
-  local project="$(basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)")"
-  local hb_args=(--entity lazygit --entity-type app --project "$project" --category "code reviewing" --plugin "lazygit-wakatime/0.1.0")
+  local root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+  local hb_args=(--entity lazygit --entity-type app --project "$(basename "$root")" --category "code reviewing" --plugin "lazygit-wakatime/0.2.0")
 
   wakatime-cli "${hb_args[@]}" &>/dev/null
-  ( while sleep 120; do wakatime-cli "${hb_args[@]}" &>/dev/null; done ) &
+  (
+    local last="$(_lazygit_state "$root" | md5sum)" now
+    while sleep 60; do
+      now="$(_lazygit_state "$root" | md5sum)"
+      if [[ "$now" != "$last" ]]; then
+        wakatime-cli "${hb_args[@]}" &>/dev/null
+        last="$now"
+      fi
+    done
+  ) &!
   local hb_pid=$!
 
   command lazygit "$@"
 
   kill "$hb_pid" &>/dev/null
 }
+eval "$(~/.local/bin/mise activate zsh)"
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+[ -f "$HOME/.local/share/skill-manager/completion.zsh" ] && . "$HOME/.local/share/skill-manager/completion.zsh" # added by athenaeum-cli
