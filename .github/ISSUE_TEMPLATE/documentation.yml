@@ -1,0 +1,25 @@
+name: 📝 Documentation
+description: Something in a README, guide or install instructions is missing, unclear or wrong.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Which file?
+      placeholder: e.g. README.md, GUIDE.md, terminal/kitty/README.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or missing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+      description: Optional. How should it read instead?
