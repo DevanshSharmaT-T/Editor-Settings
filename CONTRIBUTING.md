@@ -31,6 +31,8 @@ The goal is simple:
 
 Want to share your setup? Awesome.
 
+> **Fastest route:** if you have the [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in, run `bash install.sh` and answer "y" when it asks to share your setup. It forks the repo, collects your local configs into `<tool>/<your-username>/` and opens a pull request after you review the files. Use `--no-share` to skip sharing, or answer "N" at the install prompt to stop after sharing. The manual steps below give you full control.
+
 ### 1. Fork the repository
 
 Click the **Fork** button at the top of this repository.
