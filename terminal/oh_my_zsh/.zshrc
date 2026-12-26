@@ -65,10 +65,10 @@ function precmd() {
 # 2. Source the highlighting script AT THE VERY BOTTOM
 source ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-[[ -s "/home/dioe/.gvm/scripts/gvm" ]] && source "/home/dioe/.gvm/scripts/gvm"
+[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
 
 # bun completions
-[ -s "/home/dioe/.bun/_bun" ] && source "/home/dioe/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
