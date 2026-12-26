@@ -1,0 +1,53 @@
+name: ✨ Config or improvement request
+description: Suggest a new editor setup, plugin, theme, keybinding or workflow.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea for a new setup or an improvement to an existing one? Describe it below.
+        For open-ended questions, [Discussions](https://github.com/DevanshSharmaT-T/Editor-Settings/discussions) is a better fit.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request?
+      options:
+        - New editor / tool configuration
+        - Improvement to an existing configuration
+        - Plugin or extension recommendation
+        - Theme or color setup
+        - Keybindings
+        - Workflow
+    validations:
+      required: true
+
+  - type: input
+    id: tool
+    attributes:
+      label: Editor / tool
+      placeholder: e.g. Neovim, Zed, Ghostty, tmux
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the request
+      description: What should be added or changed, and why is it useful?
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Links or examples
+      description: Plugin pages, screenshots, other people's configs, docs.
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to open a PR for this myself.
