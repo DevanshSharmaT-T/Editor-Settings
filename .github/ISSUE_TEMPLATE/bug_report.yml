@@ -1,0 +1,100 @@
+name: 🐛 Bug report
+description: A configuration doesn't load, throws errors, or doesn't behave as described.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! Please don't paste API keys, tokens or other secrets.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Editor / tool
+      options:
+        - Kitty
+        - lazygit
+        - LazyVim
+        - Niri
+        - oh-my-zsh
+        - Sublime Text
+        - tmux
+        - VS Code
+        - Zed
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: path
+    attributes:
+      label: Config file or folder
+      description: Which file in this repo is affected?
+      placeholder: e.g. terminal/tmux/.tmux.conf
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Editor / tool version
+      placeholder: e.g. tmux 3.4, Zed 0.180.2, Neovim 0.11.0
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. Ubuntu 24.04, macOS 15, Arch Linux
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Copy `.tmux.conf` to `~/.tmux.conf`
+        2. Start tmux
+        3. Press ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Paste any output. It will be formatted as code.
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag and drop images here.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this hasn't been reported.
+          required: true
+        - label: I've removed any secrets or personal information from this report.
+          required: true
