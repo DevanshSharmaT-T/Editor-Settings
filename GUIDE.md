@@ -13,7 +13,19 @@ cd Editor-Settings
 
 ## Submitting Your Own Setup
 
-If you'd like to share your own editor configuration, follow these steps:
+### Quick way: `install.sh`
+
+If you have the [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in (`gh auth login`), run:
+
+```bash
+bash install.sh
+```
+
+When it asks to share your setup, say yes. It forks the repo, copies your local configs into `<editor>/<your-username>/` on a branch named after you, lists the files for you to review, and opens a pull request once you confirm. Check the list carefully first, because config files can contain tokens or other private data. Afterwards it installs the latest `master` configs; use `--no-share` to skip the sharing step, or press `N` at the install prompt to stop after sharing.
+
+### Manual way
+
+If you'd like to share your own editor configuration by hand, follow these steps:
 
 ### 1. Fork the repository
 
