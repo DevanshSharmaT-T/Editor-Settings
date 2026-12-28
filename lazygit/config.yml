@@ -27,6 +27,7 @@ git:
       command: delta --dark --paging=never --hyperlinks --syntax-theme=base16-256 --file-decoration-style=none --hunk-header-decoration-style=none
   autoFetch: true
   autoRefresh: true
+  overrideGpg: true       # Sign commits in the background instead of dropping to the terminal ("press enter to continue").
 os:
   editPreset: ""
   edit: 'zed "{{filename}}"'
