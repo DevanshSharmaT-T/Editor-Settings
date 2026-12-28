@@ -13,6 +13,16 @@ gui:
       - "#89dceb"
 git:
   diffRenderers:
+    # Signed commit dot: adds a green ● after "Author: Name <email>" when the commit is signed,
+    # a yellow ● when it is unsigned (git %G? == N), then renders with delta as below.
+    - colorArg: always
+      command: >-
+        awk '{ plain = $0; gsub(/\033\[[0-9;]*m/, "", plain) }
+        plain ~ /^commit [0-9a-f]+/ { split(plain, a, " "); sha = a[2] }
+        plain ~ /^Author: / && sha != "" { c = "git log -1 --format=%G? " sha; s = ""; c | getline s; close(c);
+        $0 = $0 " " (s == "N" ? "\033[1;33m●\033[0m" : "\033[1;32m●\033[0m"); sha = "" }
+        { print }'
+        | delta --dark --paging=never --hyperlinks --syntax-theme=base16-256 --file-decoration-style=none --hunk-header-decoration-style=none
     - colorArg: always
       command: delta --dark --paging=never --hyperlinks --syntax-theme=base16-256 --file-decoration-style=none --hunk-header-decoration-style=none
   autoFetch: true
